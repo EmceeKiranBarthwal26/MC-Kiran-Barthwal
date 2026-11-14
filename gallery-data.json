@@ -1,0 +1,116 @@
+[
+  {
+    "id": "item-1",
+    "type": "photo",
+    "category": "Corporate Gala",
+    "title": "Audience Interaction",
+    "src": "Media/Corporate/Audience_Interaction_1.webp",
+    "alt": "Audience Interaction at Corporate Gala"
+  },
+  {
+    "id": "item-2",
+    "type": "photo",
+    "category": "Live Engagement",
+    "title": "Stage Interaction",
+    "src": "Media/Corporate/Audience_Interaction_2.webp",
+    "alt": "Live Stage Interaction"
+  },
+  {
+    "id": "item-3",
+    "type": "photo",
+    "category": "Annual Awards",
+    "title": "Corporate Gala",
+    "src": "Media/Corporate/Corporate_event_picture.webp",
+    "alt": "Corporate Gala & Awards Ceremony"
+  },
+  {
+    "id": "item-4",
+    "type": "photo",
+    "category": "Business Summit",
+    "title": "Corporate Event",
+    "src": "Media/Corporate/Corporate_event_picture_1.webp",
+    "alt": "Corporate Business Summit"
+  },
+  {
+    "id": "item-5",
+    "type": "photo",
+    "category": "Grand Finale",
+    "title": "Beauty Pageant",
+    "src": "Media/Weddings/Beauty_Pageant_picture.webp",
+    "alt": "Beauty Pageant Grand Finale"
+  },
+  {
+    "id": "item-6",
+    "type": "photo",
+    "category": "Live Stage",
+    "title": "Pageant Anchoring",
+    "src": "Media/Weddings/Beauty_Pageant_picture_stage.webp",
+    "alt": "Pageant Anchoring & Stage Hosting"
+  },
+  {
+    "id": "item-7",
+    "type": "photo",
+    "category": "Private Soirée",
+    "title": "Social Event",
+    "src": "Media/Weddings/Social_events_Picture.webp",
+    "alt": "Private Social Event"
+  },
+  {
+    "id": "item-8",
+    "type": "photo",
+    "category": "Festive Gala",
+    "title": "Celebration Event",
+    "src": "Media/Weddings/Social_events_Picture_must.webp",
+    "alt": "Celebration Event"
+  },
+  {
+    "id": "item-9",
+    "type": "photo",
+    "category": "Tech Showcase",
+    "title": "Google Event",
+    "src": "Media/Corporate/Google_event_pic.webp",
+    "alt": "Google Tech Showcase Event"
+  },
+  {
+    "id": "item-10",
+    "type": "photo",
+    "category": "Leadership Forum",
+    "title": "Panel Discussion",
+    "src": "Media/Corporate/Pannel_discussion.webp",
+    "alt": "C-Suite Panel Discussion"
+  },
+  {
+    "id": "item-11",
+    "type": "photo",
+    "category": "Executive Summit",
+    "title": "Vested Leaders Summit",
+    "src": "Media/Corporate/Picture_with_Vested_leaders.webp",
+    "alt": "Vested Finance Leadership Event"
+  },
+  {
+    "id": "item-12",
+    "type": "photo",
+    "category": "Sports & Flagship",
+    "title": "Marathon Flagship Event",
+    "src": "Media/General/Marathon_event_picture.webp",
+    "alt": "Marathon Flagship Hosting"
+  },
+  {
+    "id": "item-13",
+    "type": "video",
+    "category": "Video Showreel",
+    "title": "Live Event Anchor Showreel",
+    "src": "https://www.youtube.com/embed/_dJnUnWli0Q?autoplay=1&rel=0",
+    "thumb": "https://img.youtube.com/vi/_dJnUnWli0Q/hqdefault.jpg",
+    "alt": "Live Event Anchor Showreel"
+  },
+  {
+    "id": "item-14",
+    "type": "video",
+    "category": "Corporate Video",
+    "title": "Corporate Gala Showreel",
+    "src": "https://www.youtube.com/embed/N_a7o6v0JMg?autoplay=1&rel=0",
+    "thumb": "https://img.youtube.com/vi/N_a7o6v0JMg/hqdefault.jpg",
+    "alt": "Corporate Gala Showreel"
+  }
+]

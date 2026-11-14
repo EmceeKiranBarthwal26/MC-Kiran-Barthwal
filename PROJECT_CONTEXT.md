@@ -2,29 +2,27 @@
 
 This document serves as a memory bank and context provider for future AI chat sessions or manual development. Provide this file to your AI assistant when starting a new session to immediately bring them up to speed on the project's current state and technical decisions.
 
-## 📌 Current State (As of March 2026)
+## 📌 Current State (As of November 2026)
 - The website is a fully self-contained static site (HTML, CSS, JS).
 - It is successfully deployed to **GitHub Pages** from the root of the `main` branch.
-- **Recent Fixes:** 
-  - Moved core files (`index.html`, `styles.css`, `script.js`) from a nested `Code/` folder into the root directory so GitHub Pages could detect and build the site without throwing a 404 error.
-  - Renamed all image files in the `Media/` folder to replace spaces with underscores (e.g., `Social_events_Picture.jpg`), ensuring web compatibility and preventing broken image links during deployment.
+- **Completed Improvements:**
+  - **Organized Media Subdirectories:** Categorized and moved flat media into dedicated subdirectories:
+    - `Media/Corporate/` (Corporate galas, summits, Google/Vested events, stage interactions)
+    - `Media/Weddings/` (Pageant anchoring, festive galas, social soirees)
+    - `Media/General/` (Logos, header, hero background, microphone, KB monogram, about image)
+    - `Media/logos/` (Client partner SVGs)
+  - **Next-Gen WebP Image Compression:** Converted heavy Sony raw camera exports (up to 14MB each) into high-resolution, web-optimized `.webp` images at 1920px max dimension. Total media payload reduced by **97.5%** (from 106MB down to ~2.6MB), drastically accelerating load times.
+  - **JSON-Based Dynamic Gallery Generator:** Implemented `gallery-data.json` with an asynchronous dynamic renderer in `script.js` that supports adding/updating images without editing `index.html`. Full graceful fallback to static HTML is maintained for non-JS/offline environments.
+  - **Interactive 5-Step Booking Wizard:** Replaced the legacy contact form with a dynamic 5-step booking wizard (Client Info, Event Category & Role, Date/City/Duration with custom hours, Commercial Budget with ₹/$ currency toggles, and direct prefilled WhatsApp integration + reset flow).
+  - **Clean Pathing & Filenames:** Replaced spaces and parentheses in image paths with safe, web-standard underscore naming.
 
-## 🎯 Next Steps / Future Improvements
+## 🎯 Next Steps / Future Roadmap
 
-### 1. Better Image Organization
-Currently, all images are stored flat inside the `Media/` folder. As the portfolio grows, this can become difficult to manage.
-**Goal:** Organize media into subdirectories based on event types while ensuring the filtering logic in `script.js` still functions perfectly.
-*Proposed Structure:*
-- `Media/Corporate/`
-- `Media/Weddings/`
-- `Media/General/`
+### 1. Additional Media Ingestion
+- To add new photos or videos to the portfolio, simply add the image to `Media/Corporate/` or `Media/Weddings/` and add an entry in `gallery-data.json`.
 
-### 2. Gallery Optimization & Dynamic Loading
-- Implementing **Image Compression:** Current files vary heavily in size (up to 14MB). We should process and compress these images into next-gen formats (.webp) for significantly faster loading times.
-- Implementing lazy loading or a JSON-based dynamic gallery generator so you don't have to manually update `index.html` every time you add a new photo.
-
-### 3. Feature Additions
-*Waiting on user requirements for specific new features (e.g., functioning contact backend, CMS integration, or new UI sections).*
+### 2. Feature Additions
+- *Waiting on user requirements for specific new features (e.g., custom domain setup, audio reel player, or blog/updates section).*
 
 ## ⚠️ Important Technical Notes for AI
 - **Paths:** Always use relative paths securely linking back to the root (e.g., `Media/image_name.jpg`). Do not use absolute local machine paths.

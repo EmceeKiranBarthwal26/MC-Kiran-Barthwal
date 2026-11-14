@@ -257,6 +257,7 @@ body.is-preloading {
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
     overflow-x: hidden;
 }
 
@@ -347,69 +348,88 @@ img {
 }
 
 /* =========================================
-   BUTTONS
+   BUTTONS (LUXURY MATTE & SHIMMER SYSTEM)
    ========================================= */
 .btn {
-    display: inline-block;
-    padding: 0.8rem 2rem;
-    font-family: var(--font-heading);
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: var(--trans-normal);
     position: relative;
+    background: #16181E;
+    color: var(--clr-gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 8px;
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
     overflow: hidden;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     z-index: 1;
 }
 
 .btn-icon {
-    margin-left: 0.5rem;
+    margin-left: 0.25rem;
 }
 
-.btn-primary {
-    background: var(--grad-gold);
-    color: var(--clr-black);
-    border: none;
-    box-shadow: var(--shadow-gold);
-}
-
-.btn-primary:before {
+/* Shimmer Light-Sweep Effect */
+.btn::after {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(135deg, #b5952f 0%, #d4af37 50%, #f1db89 100%);
-    z-index: -1;
-    transition: opacity 0.3s;
-    opacity: 0;
+    top: -50%;
+    left: -120%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+    transform: rotate(25deg);
+    transition: left 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 2;
+    pointer-events: none;
 }
 
-.btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-gold-hover);
-    color: var(--clr-black);
-}
-.btn-primary:hover:before {
-    opacity: 1;
+.btn:hover::after {
+    left: 150%;
 }
 
+.btn:hover {
+    background: #1e212b;
+    border-color: rgba(212, 175, 55, 0.65);
+    color: var(--clr-white);
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Primary Button / Glow variant */
+.btn-primary, .btn-glow {
+    background: #16181E;
+    color: var(--clr-gold-light);
+    border-color: rgba(212, 175, 55, 0.35);
+}
+
+.btn-primary:hover, .btn-glow:hover {
+    background: #1e212b;
+    border-color: rgba(212, 175, 55, 0.75);
+    color: var(--clr-white);
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.3);
+}
+
+/* Outline Button Variant */
 .btn-outline {
     background: transparent;
     color: var(--clr-gold);
-    border: 2px solid var(--clr-gold);
+    border: 1px solid var(--clr-gold);
+    box-shadow: none;
 }
 
 .btn-outline:hover {
     background: var(--clr-gold);
     color: var(--clr-black);
+    border-color: var(--clr-gold);
     box-shadow: var(--shadow-gold);
-}
-
-.btn-large {
-    padding: 1rem 3rem;
-    font-size: 1rem;
 }
 
 /* =========================================
@@ -541,8 +561,8 @@ img {
     left: 0;
     width: 100%;
     height: 100%;
-    /* Update placeholder below when images are checked, assuming user requested picture mapping */
-    background-image: url('Media/Header_picture_.jpg');
+    /* Optimized next-gen WebP background */
+    background-image: url('Media/General/Header_picture.webp');
     background-size: cover;
     background-position: center top;
     z-index: -2;
@@ -680,6 +700,7 @@ img {
     z-index: 1;
     opacity: 1 !important;
     transform: none !important;
+    visibility: visible !important;
 }
 
 .service-card::before {
@@ -696,7 +717,7 @@ img {
 }
 
 .service-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-10px) !important;
     border-color: rgba(212, 175, 55, 0.3);
     box-shadow: var(--shadow-dark);
 }
@@ -970,17 +991,6 @@ img {
     100% { transform: translateX(-50%); } 
 }
 
-.highlight-img {
-    max-width: 600px;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-}
-.highlight-caption {
-    font-family: var(--font-heading);
-    color: var(--clr-gold);
-    font-size: 1.2rem;
-}
-
 /* =========================================
    TESTIMONIALS SECTION
    ========================================= */
@@ -1091,7 +1101,7 @@ img {
    CONTACT / BOOKING SECTION
    ========================================= */
 .contact-bg {
-    background: url('Media/Corporate_event_picture_(1).jpg') no-repeat center center;
+    background: url('Media/Corporate/Corporate_event_picture_1.webp') no-repeat center center;
     background-size: cover;
     opacity: 0.2;
 }
@@ -1099,15 +1109,6 @@ img {
 .gold-border-subtle {
     border: 1px solid rgba(212, 175, 55, 0.2);
     box-shadow: 0 0 30px rgba(0,0,0,0.8);
-}
-
-.booking-form {
-    background: rgba(10, 10, 10, 0.85);
-    backdrop-filter: blur(15px);
-    padding: 3rem;
-    border-radius: 12px;
-    max-width: 900px;
-    margin: 0 auto;
 }
 
 .form-grid {
@@ -1149,9 +1150,50 @@ img {
     background: rgba(255, 255, 255, 0.08);
 }
 
+.form-group select optgroup {
+    background: #0e1015;
+    color: var(--clr-gold);
+    font-weight: 700;
+    padding: 0.6rem 0.5rem 0.3rem;
+}
+
 .form-group select option {
     background: var(--clr-darker);
     color: var(--clr-white);
+    padding: 0.5rem;
+}
+
+/* Enhanced Date Picker in Dark Mode */
+.form-group input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+    position: relative;
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85) sepia(100%) saturate(400%) hue-rotate(5deg) brightness(1.25);
+    cursor: pointer;
+    font-size: 1.4rem;
+    padding: 4px 6px;
+    opacity: 0.95;
+    border-radius: 4px;
+    transition: transform var(--trans-fast), opacity var(--trans-fast);
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    transform: scale(1.15);
+    opacity: 1;
+    filter: invert(0.95) sepia(100%) saturate(600%) hue-rotate(10deg) brightness(1.4);
+}
+
+/* Custom Duration Input Box */
+.custom-duration-wrapper {
+    animation: fadeIn 0.3s ease;
+}
+
+.custom-duration-wrapper input {
+    border-color: rgba(242, 229, 182, 0.35);
+    background: rgba(242, 229, 182, 0.05);
 }
 
 /* =========================================
@@ -1185,14 +1227,6 @@ img {
 }
 .footer-img-logo:hover {
     transform: scale(1.03);
-}
-
-@media (max-width: 768px) {
-    .footer-img-logo {
-        height: 110px;
-        max-height: 130px;
-        max-width: 320px;
-    }
 }
 
 .footer-social {
@@ -1332,12 +1366,37 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .booking-form {
-        padding: 2rem 1.5rem;
-    }
-
     .section {
         padding: 4rem 0;
+    }
+
+    /* Footer Logo */
+    .footer-img-logo {
+        height: 110px;
+        max-height: 130px;
+        max-width: 320px;
+    }
+
+    /* Booking Wizard & Pills */
+    .booking-wizard-container {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .pill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .direct-actions-grid {
+        flex-direction: column;
+    }
+
+    .budget-input-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .currency-toggle {
+        justify-content: center;
     }
 }
 
@@ -1354,55 +1413,6 @@ img {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
-}
-
-/* =========================================
-   REFINED LUXURY BUTTON SYSTEM (MATTE & SHIMMER)
-   ========================================= */
-.btn, .btn-glow, .btn-primary {
-    position: relative;
-    background: #16181E;
-    color: var(--clr-gold-light);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    border-radius: 8px;
-    padding: 0.85rem 2rem;
-    font-family: var(--font-body);
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    overflow: hidden;
-    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    z-index: 1;
-}
-
-.btn::after, .btn-glow::after, .btn-primary::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -120%;
-    width: 60%;
-    height: 200%;
-    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
-    transform: rotate(25deg);
-    transition: left 0.7s cubic-bezier(0.19, 1, 0.22, 1);
-    z-index: 2;
-    pointer-events: none;
-}
-
-.btn:hover::after, .btn-glow:hover::after, .btn-primary:hover::after {
-    left: 150%;
-}
-
-.btn:hover, .btn-glow:hover, .btn-primary:hover {
-    background: #1e212b;
-    border-color: rgba(212, 175, 55, 0.65);
-    color: var(--clr-white);
-    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.25);
 }
 
 .showcase-cta-banner {
@@ -1750,26 +1760,3 @@ img {
     transform: rotate(90deg);
 }
 
-/* Modal specific tweaks */
-@media (max-width: 768px) {
-    .booking-wizard-container {
-        padding: 1.5rem 1.25rem;
-    }
-
-    .pill-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .direct-actions-grid {
-        flex-direction: column;
-    }
-
-    .budget-input-wrapper {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .currency-toggle {
-        justify-content: center;
-    }
-}

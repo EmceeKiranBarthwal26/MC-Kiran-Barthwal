@@ -140,60 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1200);
     }
 
-    // =========================================
-    // GSAP SCROLLTRIGGER & MAGNETIC BUTTONS
-    // =========================================
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Section Headers Slide Up Reveal
-        gsap.utils.toArray('.section-header').forEach(header => {
-            gsap.from(header, {
-                scrollTrigger: {
-                    trigger: header,
-                    start: 'top 85%',
-                    toggleActions: 'play none none none'
-                },
-                y: 35,
-                opacity: 0,
-                duration: 0.8,
-                ease: 'power3.out'
-            });
-        });
-
-        // Service Cards Stagger Animation
-        const serviceCards = document.querySelectorAll('.service-card');
-        if (serviceCards.length > 0) {
-            gsap.from(serviceCards, {
-                scrollTrigger: {
-                    trigger: '.services-grid',
-                    start: 'top 80%',
-                    toggleActions: 'play none none none'
-                },
-                y: 45,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.12,
-                ease: 'power3.out'
-            });
-        }
-
-        // Showcase CTA Banner Reveal
-        const showcaseBanner = document.querySelector('.showcase-cta-banner');
-        if (showcaseBanner) {
-            gsap.from(showcaseBanner, {
-                scrollTrigger: {
-                    trigger: showcaseBanner,
-                    start: 'top 85%'
-                },
-                y: 40,
-                opacity: 0,
-                duration: 0.9,
-                ease: 'power3.out'
-            });
-        }
-    }
-
     // Magnetic Button Cursor Feedback
     const magneticBtns = document.querySelectorAll('.btn-glow, .btn-primary, .open-booking-modal');
     magneticBtns.forEach(btn => {
@@ -275,7 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         navLinks.forEach(link => {
             link.classList.remove('active');
-            if (link.getAttribute('href').includes(current)) {
+            const href = link.getAttribute('href');
+            if (href && current && href.includes(current)) {
                 link.classList.add('active');
             }
         });
@@ -334,10 +281,62 @@ document.addEventListener('DOMContentLoaded', () => {
         }, stepTime);
     }
 
-    // --- Gallery Filtering ---
+    // --- Dynamic Gallery Generator & Filtering ---
+    const galleryGrid = document.getElementById('dynamicGalleryGrid') || document.querySelector('.gallery-grid');
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item');
 
+    function renderGalleryItem(item, index) {
+        const a = document.createElement('a');
+        const delayClass = index % 3 === 1 ? 'delay-1' : (index % 3 === 2 ? 'delay-2' : '');
+        a.className = `gallery-item ${item.type} scale-in visible ${delayClass}`.trim();
+        a.href = item.src;
+        if (item.category) a.setAttribute('data-category', item.category);
+
+        if (item.type === 'video') {
+            a.classList.add('popup-youtube');
+            a.innerHTML = `
+                <img src="${item.thumb}" alt="${item.alt || item.title}" loading="lazy">
+                <div class="gallery-overlay"><i class="fas fa-play"></i></div>
+            `;
+        } else {
+            a.innerHTML = `
+                <img src="${item.src}" alt="${item.alt || item.title}" loading="lazy">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            `;
+        }
+
+        a.addEventListener('click', lightboxHandler);
+        return a;
+    }
+
+    // Try fetching gallery-data.json dynamically; if present, render dynamically
+    if (galleryGrid && window.fetch) {
+        fetch('gallery-data.json')
+            .then(res => {
+                if (res.ok) return res.json();
+                throw new Error('Fallback to static HTML');
+            })
+            .then(data => {
+                if (Array.isArray(data) && data.length > 0) {
+                    galleryGrid.innerHTML = '';
+                    data.forEach((item, idx) => {
+                        galleryGrid.appendChild(renderGalleryItem(item, idx));
+                    });
+                }
+            })
+            .catch(() => {
+                // Static HTML fallback already present in index.html, attach lightbox
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    item.addEventListener('click', lightboxHandler);
+                });
+            });
+    } else {
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', lightboxHandler);
+        });
+    }
+
+    // Gallery Filtering
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             // Remove active class from all
@@ -346,6 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.add('active');
             
             const filterValue = btn.getAttribute('data-filter');
+            const galleryItems = document.querySelectorAll('.gallery-item');
             
             galleryItems.forEach(item => {
                 if (filterValue === 'all' || item.classList.contains(filterValue)) {
@@ -363,51 +363,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Load More Gallery (Simulation logic for remaining extra videos) ---
-    const loadMoreBtn = document.getElementById('loadMoreGallery');
-    const galleryGrid = document.querySelector('.gallery-grid');
-    
-    if (loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', () => {
-            // Simulated adding of the remaining 3 YT Videos from the links provided
-            const extraYTLinks = [
-                '1zCQMGXdgao',
-                'm-xzsti-JNQ',
-                'KtaL6nmxpk8'
-            ];
-            
-            extraYTLinks.forEach((id, index) => {
-                const a = document.createElement('a');
-                a.href = `https://www.youtube.com/embed/${id}`;
-                a.className = `gallery-item video popup-youtube scale-in delay-${index % 3}`;
-                
-                a.innerHTML = `
-                    <img src="https://img.youtube.com/vi/${id}/maxresdefault.jpg" alt="Showreel ${index+3}" onerror="this.src='https://img.youtube.com/vi/${id}/hqdefault.jpg'">
-                    <div class="gallery-overlay"><i class="fas fa-play"></i></div>
-                `;
-                
-                galleryGrid.appendChild(a);
-                // Trigger reflow for animation
-                void a.offsetWidth;
-                a.classList.add('visible');
-                
-                // Attach lightbox event to new items
-                a.addEventListener('click', lightboxHandler);
-            });
-            
-            loadMoreBtn.style.display = 'none'; // Hide after loading
-            
-            // Re-apply filter logic if needed
-            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
-            if(activeFilter === 'photo') {
-                 // Hide the newly added videos if filter is photo
-                 document.querySelectorAll('.gallery-item.video').forEach(vid => {
-                     vid.style.display = 'none';
-                 });
-            }
-        });
-    }
-
     // --- Lightbox Functionality ---
     const lightbox = document.getElementById('lightbox');
     const lightboxContent = document.querySelector('.lightbox-content');
@@ -422,16 +377,13 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxContent.innerHTML = ''; // Clear previous
         
         if (isVideo) {
-            // Extract standard youtube video ID or use the embed URL directly
-            // For shorts converted to embed URLs it looks like: https://www.youtube.com/embed/xxxxxx
             const iframe = document.createElement('iframe');
-            iframe.src = source + "?autoplay=1&rel=0";
-            iframe.width = "560"; // Default, responsive by CSS
+            iframe.src = source.includes('?') ? `${source}&autoplay=1` : `${source}?autoplay=1&rel=0`;
+            iframe.width = "560";
             iframe.height = "315";
             iframe.frameBorder = "0";
             iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
             iframe.allowFullscreen = true;
-            // Setting a 9:16 aspect ratio roughly for Youtube Shorts
             iframe.style.width = '100%';
             iframe.style.maxWidth = '400px';
             iframe.style.height = '70vh';
@@ -447,11 +399,6 @@ document.addEventListener('DOMContentLoaded', () => {
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden'; // Prevent background scrolling
     }
-
-    // Attach to existing gallery items
-    document.querySelectorAll('.gallery-item').forEach(item => {
-        item.addEventListener('click', lightboxHandler);
-    });
 
     closeLightbox.addEventListener('click', () => {
         lightbox.classList.remove('active');
@@ -512,10 +459,39 @@ document.addEventListener('DOMContentLoaded', () => {
     // MULTI-STEP BOOKING WIZARD & MODAL ENGINE
     // =========================================
     
-    // Set minimum date picker to today
+    // Populate wizards dynamically from reusable template
+    function populateWizard(containerId, prefix) {
+        const container = document.getElementById(containerId);
+        const template = document.getElementById('bookingWizardTemplate');
+        if (container && template) {
+            const clone = template.content.cloneNode(true);
+            clone.querySelectorAll('[data-id]').forEach(el => {
+                const baseId = el.getAttribute('data-id');
+                el.id = `${prefix}-${baseId}`;
+            });
+            clone.querySelectorAll('label[data-for]').forEach(el => {
+                const baseFor = el.getAttribute('data-for');
+                el.setAttribute('for', `${prefix}-${baseFor}`);
+            });
+            container.appendChild(clone);
+        }
+    }
+    populateWizard('inlineBookingWizard', 'inline');
+    populateWizard('modalBookingWizard', 'modal');
+
+    // Set minimum date picker to today & enable clicking anywhere on input box to open calendar
     const todayISO = new Date().toISOString().split('T')[0];
     document.querySelectorAll('.wizard-input-date').forEach(input => {
         input.setAttribute('min', todayISO);
+        input.addEventListener('click', () => {
+            try {
+                if (typeof input.showPicker === 'function') {
+                    input.showPicker();
+                }
+            } catch (err) {
+                // Fallback for environments restricting showPicker
+            }
+        });
     });
 
     // Booking Modal Open & Close Triggers
@@ -523,10 +499,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const openModalBtns = document.querySelectorAll('.open-booking-modal');
     const closeModalBtn = document.querySelector('.close-booking-modal');
 
+    // Smooth scroll to bottom booking section (#contact)
+    function scrollToBookingSection(e) {
+        if (e) e.preventDefault();
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+            // Close mobile menu if active
+            const navMenuEl = document.querySelector('.nav-menu');
+            const menuToggleEl = document.querySelector('.menu-toggle');
+            if (navMenuEl && navMenuEl.classList.contains('active')) {
+                navMenuEl.classList.remove('active');
+                if (menuToggleEl) {
+                    const icon = menuToggleEl.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            }
+            const headerEl = document.getElementById('header');
+            const navOffset = headerEl ? headerEl.offsetHeight : 80;
+            const targetPos = contactSection.getBoundingClientRect().top + window.pageYOffset - navOffset;
+            window.scrollTo({
+                top: targetPos,
+                behavior: 'smooth'
+            });
+        }
+    }
+
     function openBookingModal() {
-        if (!bookingModal) return;
-        bookingModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        // Fallback redirection to bottom booking section
+        scrollToBookingSection();
     }
 
     function closeBookingModal() {
@@ -536,10 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     openModalBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            openBookingModal();
-        });
+        btn.addEventListener('click', scrollToBookingSection);
     });
 
     if (closeModalBtn) {
@@ -566,6 +566,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const parentGrid = pill.parentElement;
             parentGrid.querySelectorAll('.select-pill').forEach(p => p.classList.remove('active'));
             pill.classList.add('active');
+
+            // Toggle custom duration input field if custom pill is selected
+            const parentGroup = pill.closest('.form-group');
+            if (parentGroup) {
+                const customWrapper = parentGroup.querySelector('.custom-duration-wrapper');
+                if (customWrapper) {
+                    if (pill.classList.contains('pill-custom-duration')) {
+                        customWrapper.style.display = 'block';
+                        const customInput = customWrapper.querySelector('.wizard-input-custom-duration');
+                        if (customInput) customInput.focus();
+                    } else {
+                        customWrapper.style.display = 'none';
+                    }
+                }
+            }
         });
     });
 
@@ -656,6 +671,8 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (stepNum === 3) {
                 const dateInput = currentStepEl.querySelector('.wizard-input-date');
                 const locationInput = currentStepEl.querySelector('.wizard-input-location');
+                const customDurationPill = currentStepEl.querySelector('.wizard-duration-pills .select-pill.active.pill-custom-duration');
+                const customDurationInput = currentStepEl.querySelector('.wizard-input-custom-duration');
 
                 if (!dateInput.value) {
                     dateInput.style.borderColor = '#ff4d4d';
@@ -663,6 +680,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 if (!locationInput.value.trim()) {
                     locationInput.style.borderColor = '#ff4d4d';
+                    isValid = false;
+                }
+                if (customDurationPill && customDurationInput && !customDurationInput.value.trim()) {
+                    customDurationInput.style.borderColor = '#ff4d4d';
                     isValid = false;
                 }
             } else if (stepNum === 4) {
@@ -703,15 +724,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 const phone = container.querySelector('.wizard-input-phone').value.trim();
                 const email = container.querySelector('.wizard-input-email').value.trim();
                 
+                const eventTypeSelect = container.querySelector('.wizard-input-eventtype');
                 const eventTypePill = container.querySelector('.wizard-event-type-pills .select-pill.active');
-                const eventType = eventTypePill ? eventTypePill.getAttribute('data-value') : 'Event';
+                const eventType = eventTypeSelect ? eventTypeSelect.value : (eventTypePill ? eventTypePill.getAttribute('data-value') : 'Event');
                 const eventName = container.querySelector('.wizard-input-eventname').value.trim();
                 const role = container.querySelector('.wizard-input-role').value;
 
                 const eventDate = container.querySelector('.wizard-input-date').value;
                 const location = container.querySelector('.wizard-input-location').value.trim();
                 const durationPill = container.querySelector('.wizard-duration-pills .select-pill.active');
-                const duration = durationPill ? durationPill.getAttribute('data-value') : 'Full-Day';
+                const customDurationInput = container.querySelector('.wizard-input-custom-duration');
+                let duration = durationPill ? durationPill.getAttribute('data-value') : 'Half-Day';
+                if (durationPill && durationPill.classList.contains('pill-custom-duration') && customDurationInput && customDurationInput.value.trim()) {
+                    duration = customDurationInput.value.trim();
+                }
 
                 const currencyBtn = container.querySelector('.currency-btn.active');
                 const currency = currencyBtn ? currencyBtn.getAttribute('data-currency') : 'INR';
