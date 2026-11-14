@@ -10,6 +10,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# Media Imports & Raw Assets
+Media/logos/original import/
+
 # IDE Configuration
 .vscode/
 .idea/
