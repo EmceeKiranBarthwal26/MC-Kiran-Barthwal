@@ -942,6 +942,7 @@ img {
     border-radius: 8px;
     height: 66px;
     min-width: 150px;
+    box-sizing: border-box;
     transition: var(--trans-normal);
 }
 
@@ -951,12 +952,29 @@ img {
     box-shadow: 0 6px 20px rgba(242, 229, 182, 0.2);
 }
 
+.client-logo-card.client-logo-card--white {
+    background: #ffffff;
+    border: 1px solid rgba(242, 229, 182, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.client-logo-card.client-logo-card--white:hover {
+    border-color: var(--clr-gold);
+    box-shadow: 0 6px 22px rgba(242, 229, 182, 0.4);
+}
+
 .client-svg-logo {
-    height: 46px;
-    max-height: 48px;
+    height: 48px;
+    max-height: 50px;
     width: auto;
     max-width: 180px;
     object-fit: contain;
+}
+
+.client-logo-card.client-logo-card--white .client-svg-logo {
+    height: 50px;
+    max-height: 52px;
+    max-width: 185px;
 }
 
 .client-logo-text {
