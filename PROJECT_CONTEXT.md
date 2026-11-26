@@ -19,7 +19,7 @@ This document serves as a memory bank and context provider for future AI chat se
     - **Strict Loop Symmetry:** `index.html` maintains identical 32-card sequences across Set 1 and Set 2.
   - **Next-Gen WebP Image Compression:** Converted heavy Sony raw camera exports (up to 14MB each) into high-resolution, web-optimized `.webp` images at 1920px max dimension. Total media payload reduced by **97.5%** (from 106MB down to ~2.6MB), drastically accelerating load times.
   - **JSON-Based Dynamic Gallery Generator:** Implemented `gallery-data.json` with an asynchronous dynamic renderer in `script.js` that supports adding/updating images without editing `index.html`. Full graceful fallback to static HTML is maintained for non-JS/offline environments.
-  - **Interactive 5-Step Booking Wizard:** Replaced the legacy contact form with a dynamic 5-step booking wizard (Client Info, Event Category & Role, Date/City/Duration with custom hours, Commercial Budget with ₹/$ currency toggles, and direct prefilled WhatsApp integration + reset flow).
+  - **Interactive 5-Step Booking Wizard with Silent Dual-Capture:** Dynamic 5-step booking wizard (Client Info, Event Category & Role, Date/City/Duration with custom hours, Commercial Budget with ₹/$ currency toggles). On submit, silently dispatches full booking JSON to Google Apps Script Web App (saving directly to Google Sheets and triggering instant Gmail push notifications) while transitioning the user to Step 5 with confetti and a short, conversational pre-filled WhatsApp action.
   - **Clean Pathing & Filenames:** Replaced spaces and parentheses in image paths with safe, web-standard underscore naming.
 
 ## 🏷️ Standard Operating Procedure: Client Logos & Marquee Management

@@ -459,6 +459,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // MULTI-STEP BOOKING WIZARD & MODAL ENGINE
     // =========================================
     
+    // Google Apps Script Web App for silent lead capture & instant email alerts
+    const GOOGLE_SCRIPT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzjUGzapbUBoUc2WVGhWtE59Vf7imLD1wk69f8aeliho60YVrKljv9pTgncuBb5tEm6/exec';
+
     // Populate wizards dynamically from reusable template
     function populateWizard(containerId, prefix) {
         const container = document.getElementById(containerId);
@@ -564,7 +567,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.select-pill').forEach(pill => {
         pill.addEventListener('click', () => {
             const parentGrid = pill.parentElement;
-            parentGrid.querySelectorAll('.select-pill').forEach(p => p.classList.remove('active'));
+            parentGrid.querySelectorAll('.select-pill').forEach(p => {
+                p.classList.remove('active');
+                p.style.borderColor = '';
+            });
             pill.classList.add('active');
 
             // Toggle custom duration input field if custom pill is selected
@@ -647,8 +653,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!currentStepEl) return true;
 
             // Clear previous errors
-            currentStepEl.querySelectorAll('input, select').forEach(input => {
-                input.style.borderColor = '';
+            currentStepEl.querySelectorAll('input, select, .select-pill').forEach(el => {
+                el.style.borderColor = '';
             });
 
             if (stepNum === 1) {
@@ -668,9 +674,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     emailInput.style.borderColor = '#ff4d4d';
                     isValid = false;
                 }
+            } else if (stepNum === 2) {
+                const eventTypeSelect = currentStepEl.querySelector('.wizard-input-eventtype');
+                const roleSelect = currentStepEl.querySelector('.wizard-input-role');
+
+                if (eventTypeSelect && !eventTypeSelect.value) {
+                    eventTypeSelect.style.borderColor = '#ff4d4d';
+                    isValid = false;
+                }
+                if (roleSelect && !roleSelect.value) {
+                    roleSelect.style.borderColor = '#ff4d4d';
+                    isValid = false;
+                }
             } else if (stepNum === 3) {
                 const dateInput = currentStepEl.querySelector('.wizard-input-date');
                 const locationInput = currentStepEl.querySelector('.wizard-input-location');
+                const activeDurationPill = currentStepEl.querySelector('.wizard-duration-pills .select-pill.active');
                 const customDurationPill = currentStepEl.querySelector('.wizard-duration-pills .select-pill.active.pill-custom-duration');
                 const customDurationInput = currentStepEl.querySelector('.wizard-input-custom-duration');
 
@@ -680,6 +699,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 if (!locationInput.value.trim()) {
                     locationInput.style.borderColor = '#ff4d4d';
+                    isValid = false;
+                }
+                if (!activeDurationPill) {
+                    currentStepEl.querySelectorAll('.wizard-duration-pills .select-pill').forEach(p => {
+                        p.style.borderColor = '#ff4d4d';
+                    });
                     isValid = false;
                 }
                 if (customDurationPill && customDurationInput && !customDurationInput.value.trim()) {
@@ -745,24 +770,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const notes = container.querySelector('.wizard-input-notes').value.trim();
 
                 // Format display text in step 5
+                const displayEvent = eventName ? `${eventType} (${eventName})` : eventType;
+                const formattedBudget = `${currency === 'INR' ? '₹' : '$'}${budget}`;
                 const summaryEvent = container.querySelector('.wizard-summary-event');
                 const summaryDate = container.querySelector('.wizard-summary-date');
-                if (summaryEvent) summaryEvent.textContent = eventName ? `${eventType} (${eventName})` : eventType;
+                if (summaryEvent) summaryEvent.textContent = displayEvent;
                 if (summaryDate) summaryDate.textContent = eventDate;
 
-                // Build WhatsApp pre-filled text
+                // Build short, conversational WhatsApp message ready to hit send
                 const whatsappText = encodeURIComponent(
-                    `*NEW BOOKING INQUIRY - MC KIRAN BARTHWAL*\n\n` +
-                    `👤 *Client Name:* ${name}\n` +
-                    `📞 *Phone:* ${countryCode} ${phone}\n` +
-                    `📧 *Email:* ${email}\n\n` +
-                    `🎭 *Event Type:* ${eventType}${eventName ? ` (${eventName})` : ''}\n` +
-                    `👔 *Representation:* ${role}\n\n` +
-                    `📅 *Date:* ${eventDate}\n` +
-                    `📍 *Location:* ${location}\n` +
-                    `⏱️ *Duration:* ${duration}\n\n` +
-                    `💰 *Proposed Budget:* ${currency === 'INR' ? '₹' : '$'}${budget}\n` +
-                    `📝 *Special Requests:* ${notes || 'None'}`
+                    `Hi Kiran! 👋 I just submitted a booking inquiry on your website for a *${displayEvent}* on *${eventDate}* in *${location}* (${duration}, budget: ${formattedBudget}). Looking forward to connecting!`
                 );
 
                 const whatsappBtn = container.querySelector('.wizard-whatsapp-btn');
@@ -770,7 +787,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     whatsappBtn.href = `https://wa.me/918328386380?text=${whatsappText}`;
                 }
 
-                // Show step 5 success screen
+                // Show step 5 success screen immediately
                 updateStepView(5);
 
                 // Trigger celebration confetti
@@ -778,14 +795,52 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (canvas) {
                     triggerConfetti(canvas);
                 }
+
+                // Silently dispatch lead data to Google Sheet + trigger instant email alert
+                const leadData = {
+                    name: name,
+                    phone: `${countryCode} ${phone}`,
+                    email: email,
+                    eventType: displayEvent,
+                    role: role,
+                    date: eventDate,
+                    location: location,
+                    duration: duration,
+                    currency: currency,
+                    budget: budget,
+                    notes: notes
+                };
+
+                if (GOOGLE_SCRIPT_WEBAPP_URL) {
+                    fetch(GOOGLE_SCRIPT_WEBAPP_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8'
+                        },
+                        body: JSON.stringify(leadData)
+                    }).catch(err => {
+                        console.warn('Silent booking sync notice:', err);
+                    });
+                }
             });
         }
 
         if (resetBtn) {
             resetBtn.addEventListener('click', () => {
-                // Reset inputs
+                // Reset inputs, selects, and duration pills
                 container.querySelectorAll('input').forEach(i => i.value = '');
                 container.querySelectorAll('textarea').forEach(t => t.value = '');
+                container.querySelectorAll('select').forEach(s => {
+                    if (s.classList.contains('wizard-input-country')) return;
+                    s.selectedIndex = 0;
+                });
+                container.querySelectorAll('.wizard-duration-pills .select-pill').forEach(p => {
+                    p.classList.remove('active');
+                    p.style.borderColor = '';
+                });
+                const customWrapper = container.querySelector('.custom-duration-wrapper');
+                if (customWrapper) customWrapper.style.display = 'none';
                 updateStepView(1);
             });
         }

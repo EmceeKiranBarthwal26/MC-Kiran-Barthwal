@@ -651,8 +651,9 @@
             <div class="form-group full-width">
                 <label data-for="event-type">Select Event Category *</label>
                 <select data-id="event-type" class="wizard-input-eventtype" required>
+                    <option value="" disabled selected>-- Select Event Category --</option>
                     <optgroup label="🏢 Corporate & Business Events">
-                        <option value="Corporate Galas & Summits" selected>Corporate Galas & Summits</option>
+                        <option value="Corporate Galas & Summits">Corporate Galas & Summits</option>
                         <option value="Podcast Hosting & C-Suite Discussions">Podcast Hosting & C-Suite Discussions
                         </option>
                         <option value="Brand Ambassador & Endorsements">Brand Ambassador & Endorsements</option>
@@ -687,7 +688,8 @@
                 </div>
                 <div class="form-group">
                     <label data-for="role">Your Role / Representation *</label>
-                    <select data-id="role" class="wizard-input-role">
+                    <select data-id="role" class="wizard-input-role" required>
+                        <option value="" disabled selected>-- Select Your Role --</option>
                         <option value="Event Planner / EMC">Event Planner / EMC</option>
                         <option value="Direct Host / Client">Direct Host / Client</option>
                         <option value="Talent / Artist Agency">Talent / Artist Booking Agency</option>
@@ -725,7 +727,7 @@
             <div class="form-group full-width mt-3">
                 <label>Event Slot / Duration *</label>
                 <div class="pill-grid wizard-duration-pills">
-                    <div class="select-pill active" data-value="Half-Day / Evening"><i
+                    <div class="select-pill" data-value="Half-Day / Evening"><i
                             class="fas fa-clock gold-text"></i> Half-Day</div>
                     <div class="select-pill" data-value="Full-Day Event"><i class="fas fa-sun gold-text"></i> Full-Day
                     </div>
@@ -797,13 +799,16 @@
 
                 <div class="turnaround-notice gold-border-subtle">
                     <i class="fas fa-history gold-text"></i>
-                    <span><strong>Availability Review:</strong> Our team will review date availability and respond
-                        within <strong>2-4 hours</strong>.</span>
+                    <span><strong>Availability Review:</strong> Your request has been recorded. Our team will review date availability and respond within <strong>2-4 hours</strong>.</span>
                 </div>
 
-                <div class="direct-actions-grid mt-4">
+                <div class="priority-chat-notice mt-3 mb-2" style="font-size: 0.95rem; color: var(--clr-text-muted);">
+                    <i class="fab fa-whatsapp gold-text" style="margin-right: 6px;"></i>Need a faster response? Chat directly with Kiran on WhatsApp:
+                </div>
+
+                <div class="direct-actions-grid mt-2">
                     <a href="#" target="_blank" class="btn btn-whatsapp wizard-whatsapp-btn"><i
-                            class="fab fa-whatsapp"></i> Chat Direct on WhatsApp</a>
+                            class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
                     <a href="tel:+918328386380" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Request Instant
                         Callback</a>
                 </div>
