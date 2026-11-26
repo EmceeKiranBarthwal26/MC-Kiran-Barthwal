@@ -30,62 +30,61 @@ document.addEventListener('DOMContentLoaded', () => {
         gsap.set(preloaderSunflowerAura, { scale: 0.5, opacity: 0 });
 
         // --- Step 2: Heartbeat Awakening of KB Monogram ---
-        // Slowly comes to life with a gentle, breathing pulse (1.8s)
+        // Crisp breathing pulse (0.7s total)
         tl.to(preloaderKBImg, {
             opacity: 1,
-            scale: 1.08,
-            duration: 1.2,
-            ease: 'power1.inOut'
+            scale: 1.06,
+            duration: 0.45,
+            ease: 'power2.out'
         });
         tl.to(preloaderKBImg, {
             scale: 1.0,
-            duration: 0.6,
+            duration: 0.25,
             ease: 'power1.inOut'
         });
 
         // --- Step 3: Golden Microphone Glide & Docking ---
-        // Mic glides smoothly from left (-70vw to 0, 1.8s) docking flush against 'K' stem
+        // Mic glides smoothly from left (-70vw to 0, 0.75s) docking flush against 'K' stem
         tl.to(preloaderMicImg, {
             x: 0,
             opacity: 1,
-            duration: 1.8,
+            duration: 0.75,
             ease: 'power3.out'
-        }, "-=0.4");
+        }, "-=0.35");
 
         // Gold drop-shadow impact on docking
         tl.to([preloaderMicImg, preloaderKBImg], {
             filter: 'drop-shadow(0 0 35px rgba(212, 175, 55, 0.85))',
-            duration: 0.5
-        });
+            duration: 0.3
+        }, "-=0.2");
 
         // --- Step 4: Text Unfold from Below ---
-        // "MC KIRAN BARTHWAL" + gold line + "HOSTING YOUR NEXT MEMORY" rise gently from below (1.2s)
+        // "MC KIRAN BARTHWAL" + gold line + "HOSTING YOUR NEXT MEMORY" rise smoothly (0.55s)
         tl.to(preloaderTextGroup, {
             opacity: 1,
             y: 0,
-            duration: 1.2,
+            duration: 0.55,
             ease: 'power2.out'
-        });
+        }, "-=0.35");
 
         // --- Step 5: Sunflower Aura Expansion ---
-        // After text is revealed, sunflower aura blooms slowly in background (1.5s)
+        // Sunflower aura blooms smoothly behind emblem (0.65s)
         tl.to(preloaderSunflowerAura, {
             scale: 1.35,
             opacity: 0.6,
-            duration: 1.5,
+            duration: 0.65,
             ease: 'power2.out'
-        }, "-=0.6");
+        }, "-=0.45");
 
-        // --- Step 6: Cinematic Pause Hold ---
-        // Hold full assembled emblem comfortably (0.8s hold)
-        tl.to({}, { duration: 0.8 });
+        // --- Step 6: Brief Cinematic Hold ---
+        tl.to({}, { duration: 0.25 });
 
         // --- Step 7: Morph Sunflower into Watermark & Header Morph ---
-        // Sunflower Morph: scale down to 1.0, fade to opacity 0.04 (matching persistent background watermark!)
+        // Sunflower Morph: scale down to 1.0, fade to opacity 0.04
         tl.to(preloaderSunflowerAura, {
             scale: 1.0,
             opacity: 0.04,
-            duration: 1.8,
+            duration: 0.85,
             ease: 'power2.inOut'
         });
 
@@ -111,10 +110,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Fade out dark preloader backdrop smoothly to reveal homepage underneath (1.8s)
+        // Fade out dark preloader backdrop smoothly to reveal homepage underneath (0.85s)
         tl.to(preloaderBackdrop, {
             opacity: 0,
-            duration: 1.8,
+            duration: 0.85,
             ease: 'power2.inOut'
         }, "<");
 
@@ -123,21 +122,21 @@ document.addEventListener('DOMContentLoaded', () => {
             x: targetX,
             y: targetY,
             opacity: 0,
-            duration: 1.8,
+            duration: 0.85,
             ease: 'power3.inOut'
         }, "<");
 
         // Stagger Hero Entrance
-        tl.fromTo('.hero-title', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, "-=0.6");
-        tl.fromTo('.hero-subtitle', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, "-=0.7");
-        tl.fromTo('.hero-cta', { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, "-=0.6");
+        tl.fromTo('.hero-title', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out' }, "-=0.45");
+        tl.fromTo('.hero-subtitle', { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, "-=0.4");
+        tl.fromTo('.hero-cta', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, "-=0.35");
     } else if (preloader) {
         // Fallback if GSAP CDN fails
         setTimeout(() => {
             if (preloaderBackdrop) preloaderBackdrop.style.opacity = '0';
             document.body.classList.remove('is-preloading');
-            setTimeout(() => { preloader.style.display = 'none'; }, 1000);
-        }, 1200);
+            setTimeout(() => { preloader.style.display = 'none'; }, 500);
+        }, 600);
     }
 
     // Magnetic Button Cursor Feedback
